@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expert Team - Guardian Medical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50">
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-sky-50"></div>
+    <div class="pointer-events-none fixed inset-y-0 left-0 -z-10 w-1/2 bg-gradient-to-br from-blue-200/40 via-transparent to-transparent blur-3xl"></div>
+    <div class="pointer-events-none fixed inset-y-0 right-0 -z-10 w-1/2 bg-gradient-to-tl from-sky-200/40 via-transparent to-transparent blur-3xl"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center hover:opacity-80 transition">
+                    <i class="fas fa-heartbeat text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Guardian Medical</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">About</a>
+                    <a href="services.html" class="text-blue-600 font-semibold">Services</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex items-center justify-between gap-10">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Expert Medical Team</h1>
+                    <p class="text-lg text-blue-100 mb-6">
+                        Highly trained doctors, nurses, and specialists working together to deliver safe, coordinated, and compassionate care.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center px-6 py-3 bg-white text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition">
+                        Meet a specialist
+                        <i class="fas fa-user-md ml-2 text-sm"></i>
+                    </a>
+                </div>
+                <div class="mt-8 md:mt-0 bg-white/10 border border-white/20 rounded-2xl p-6 shadow-xl text-blue-50 text-sm">
+                    <p class="font-semibold mb-2">Team at a glance</p>
+                    <ul class="space-y-1">
+                        <li>200+ board-certified physicians</li>
+                        <li>24/7 on-site emergency specialists</li>
+                        <li>Multidisciplinary case reviews</li>
+                        <li>Regular training on global guidelines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team grid -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-8">Leadership & Key Specialists</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-6 shadow-sm text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold">
+                        RS
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Dr. Robert Smith</h3>
+                    <p class="text-blue-600 text-sm mb-2">Chief Medical Officer</p>
+                    <p class="text-gray-600 text-sm">Oversees clinical quality, safety standards, and patient outcomes across all departments.</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-6 shadow-sm text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold">
+                        JD
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Dr. Jennifer Davis</h3>
+                    <p class="text-blue-600 text-sm mb-2">Director of Operations</p>
+                    <p class="text-gray-600 text-sm">Leads process improvement, patient flow, and experience initiatives across the hospital.</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-6 shadow-sm text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold">
+                        MW
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Dr. Michael Wilson</h3>
+                    <p class="text-blue-600 text-sm mb-2">Head of Clinical Services</p>
+                    <p class="text-gray-600 text-sm">Coordinates specialty teams to ensure complete, coordinated care for complex cases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-sm text-gray-700">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800 mb-3">How our team works for you</h2>
+                <p class="mb-2">Every patient is cared for by a coordinated team rather than a single provider. This means:</p>
+                <ul class="list-disc pl-6 space-y-1">
+                    <li>Shared decision-making across specialties</li>
+                    <li>Regular case discussions for complex conditions</li>
+                    <li>Clear communication with you and your family</li>
+                </ul>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col md:flex-row md:items-center md:justify-between">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="font-semibold text-gray-800 mb-1">Continuous training & development</h3>
+                    <p class="text-gray-600 text-sm">Our professionals participate in ongoing education, simulations, and updates to international guidelines.</p>
+                </div>
+                <a href="about.html" class="inline-flex items-center px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition">
+                    Learn more about our journey
+                    <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 text-sm text-gray-300">
+            <p>&copy; 2024 Guardian Medical. All rights reserved.</p>
+            <a href="services.html" class="hover:text-white transition flex items-center">
+                <i class="fas fa-arrow-left mr-2 text-xs"></i>
+                Back to Services
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,22 @@
+{
+  "name": "healthcare-website",
+  "version": "1.0.0",
+  "description": "Healthcare website with scroll-based animations",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/index.html",
+    "dev": "live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "healthcare",
+    "website",
+    "html",
+    "tailwindcss"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
+

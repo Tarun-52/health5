@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Guardian Medical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Global decorative background -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-sky-50"></div>
+    <div class="pointer-events-none fixed inset-y-0 left-0 -z-10 w-1/2 bg-gradient-to-br from-blue-200/40 via-transparent to-transparent blur-3xl"></div>
+    <div class="pointer-events-none fixed inset-y-0 right-0 -z-10 w-1/2 bg-gradient-to-tl from-sky-200/40 via-transparent to-transparent blur-3xl"></div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center hover:opacity-80 transition">
+                    <i class="fas fa-heartbeat text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Guardian Medical</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition">Services</a>
+                    <a href="contact.html" class="text-blue-600 font-semibold">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center scroll-animate">
+                <h1 class="text-5xl font-bold mb-6">Contact Us</h1>
+                <p class="text-xl text-blue-100">We're here to help. Get in touch with us today.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="scroll-animate-left">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="john@example.com" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 font-semibold mb-2">Subject</label>
+                            <select id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Select a subject</option>
+                                <option value="appointment">Book Appointment</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="emergency">Emergency</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="scroll-animate-right">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Get in Touch</h2>
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Address</h3>
+                                <p class="text-gray-600">123 Health Street<br>Medical City, MC 12345<br>United States</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Phone</h3>
+                                <p class="text-gray-600">Main: <a href="tel:+15551234567" class="text-blue-600 hover:underline">+1 (555) 123-4567</a><br>Emergency: <a href="tel:+15551234568" class="text-blue-600 hover:underline">+1 (555) 123-4568</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Email</h3>
+                                <p class="text-gray-600">General: <a href="mailto:info@healthcarepro.com" class="text-blue-600 hover:underline">info@healthcarepro.com</a><br>Appointments: <a href="mailto:appointments@healthcarepro.com" class="text-blue-600 hover:underline">appointments@healthcarepro.com</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Hours</h3>
+                                <p class="text-gray-600">Monday - Friday: 8:00 AM - 8:00 PM<br>Saturday: 9:00 AM - 5:00 PM<br>Sunday: 10:00 AM - 4:00 PM<br><span class="font-semibold text-blue-600">Emergency: 24/7</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Find Us</h2>
+                <p class="text-gray-600 text-lg">Visit our facility</p>
+            </div>
+            <div class="bg-gray-900 rounded-lg overflow-hidden shadow-lg scroll-animate-scale flex items-center justify-center" style="height: 450px;">
+                <!-- Lightweight map placeholder instead of heavy Google Maps iframe -->
+                <div class="relative w-full h-full flex flex-col md:flex-row">
+                    <div class="flex-1 bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 p-8 flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm text-blue-100 uppercase tracking-wide mb-2">Location overview</p>
+                            <h3 class="text-2xl font-bold text-white mb-3">Guardian Medical, Medical City</h3>
+                            <p class="text-blue-100 text-sm">
+                                Centrally located with easy access by public transport and ample on‑site parking.
+                            </p>
+                        </div>
+                        <div class="mt-6 grid grid-cols-2 gap-4 text-sm text-blue-50">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-train text-blue-100"></i>
+                                <span>5 min from central station</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-parking text-blue-100"></i>
+                                <span>Free patient parking</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-bus text-blue-100"></i>
+                                <span>Multiple bus routes</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-wheelchair text-blue-100"></i>
+                                <span>Full accessibility</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-gray-800 p-8 flex flex-col items-center justify-center text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-3xl text-blue-400"></i>
+                        </div>
+                        <p class="text-gray-200 font-semibold text-lg">Interactive map</p>
+                        <p class="text-gray-400 text-sm max-w-xs">
+                            For precise directions, open our location in your preferred maps application.
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener" class="inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold rounded-lg transition">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>
+                            Open in Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="py-20 bg-red-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center scroll-animate-scale">
+                <div class="bg-white bg-opacity-20 rounded-lg p-8 max-w-3xl mx-auto">
+                    <i class="fas fa-exclamation-triangle text-5xl mb-6"></i>
+                    <h2 class="text-4xl font-bold mb-4">Medical Emergency?</h2>
+                    <p class="text-xl mb-6">If you're experiencing a medical emergency, please call immediately:</p>
+                    <a href="tel:911" class="bg-white text-red-600 px-8 py-4 rounded-lg font-bold text-2xl hover:bg-red-50 transition inline-block">
+                        <i class="fas fa-phone mr-2"></i>Call 911
+                    </a>
+                    <p class="mt-6 text-lg">Or visit our Emergency Department - Open 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 text-lg">Common questions about our services</p>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-gray-50 p-6 rounded-lg scroll-animate-left">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">How do I schedule an appointment?</h3>
+                    <p class="text-gray-600">You can schedule an appointment by calling us at +1 (555) 123-4567, using our online booking system, or filling out the contact form above.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg scroll-animate-right">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Do you accept insurance?</h3>
+                    <p class="text-gray-600">Yes, we accept most major insurance plans. Please contact our billing department to verify your coverage before your visit.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg scroll-animate-left">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">What should I bring to my appointment?</h3>
+                    <p class="text-gray-600">Please bring a valid ID, insurance card, list of current medications, and any relevant medical records or test results.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg scroll-animate-right">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Is parking available?</h3>
+                    <p class="text-gray-600">Yes, we have free parking available for all patients and visitors in our parking lot adjacent to the building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">Guardian Medical</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner in healthcare excellence.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition">General Medicine</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Pediatrics</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Cardiology</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Emergency Care</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@healthcarepro.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Health St, Medical City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Guardian Medical. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

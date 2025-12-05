@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Guardian Medical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Global decorative background -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-sky-50"></div>
+    <div class="pointer-events-none fixed inset-y-0 left-0 -z-10 w-1/2 bg-gradient-to-br from-blue-200/40 via-transparent to-transparent blur-3xl"></div>
+    <div class="pointer-events-none fixed inset-y-0 right-0 -z-10 w-1/2 bg-gradient-to-tl from-sky-200/40 via-transparent to-transparent blur-3xl"></div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center hover:opacity-80 transition">
+                    <i class="fas fa-heartbeat text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Guardian Medical</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-blue-600 font-semibold">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition">Services</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center scroll-animate">
+                <h1 class="text-5xl font-bold mb-6">About Guardian Medical</h1>
+                <p class="text-xl text-blue-100">Dedicated to providing exceptional healthcare services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animate-left">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">Our Mission</h2>
+                    <p class="text-gray-600 text-lg mb-4">At Guardian Medical, our mission is to provide accessible, high-quality healthcare services that improve the lives of our patients and communities.</p>
+                    <p class="text-gray-600 text-lg mb-4">We are committed to delivering compassionate, patient-centered care using the latest medical technologies and evidence-based practices.</p>
+                    <p class="text-gray-600 text-lg">Our team of dedicated healthcare professionals works tirelessly to ensure that every patient receives the personalized attention and treatment they deserve.</p>
+                </div>
+                <div class="scroll-animate-right">
+                    <!-- Lightweight illustration block to replace heavy external image -->
+                    <div class="relative rounded-2xl shadow-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-sky-400 p-8 overflow-hidden">
+                        <div class="absolute -top-12 -right-8 w-44 h-44 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-20 -left-10 w-56 h-56 bg-blue-900/20 rounded-full blur-3xl"></div>
+                        <div class="relative space-y-5">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-hospital-user text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm uppercase tracking-wide text-blue-100">Our Promise</p>
+                                    <p class="text-xl font-semibold">Compassionate, coordinated care</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <p class="font-semibold">Patients First</p>
+                                    <p class="text-blue-100 text-xs">Personalized treatment paths</p>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <p class="font-semibold">Quality</p>
+                                    <p class="text-blue-100 text-xs">Evidence‑based protocols</p>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3">
+                                    <p class="font-semibold">Safety</p>
+                                    <p class="text-blue-100 text-xs">Continuous monitoring</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-4 text-sm text-blue-50">
+                                <p class="font-semibold mb-1">Quick snapshot</p>
+                                <p>15+ years serving the community, 200+ specialists, and thousands of success stories.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Core Values</h2>
+                <p class="text-gray-600 text-lg">The principles that guide everything we do</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-scale">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-hand-holding-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Compassion</h3>
+                    <p class="text-gray-600">We treat every patient with empathy, respect, and understanding, recognizing the unique challenges they face.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-scale">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-award text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Excellence</h3>
+                    <p class="text-gray-600">We strive for the highest standards in medical care, continuously improving our practices and outcomes.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-scale">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Integrity</h3>
+                    <p class="text-gray-600">We maintain the highest ethical standards, ensuring transparency and trust in all our interactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Journey</h2>
+                <p class="text-gray-600 text-lg">Building a legacy of healthcare excellence</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <div class="flex gap-6 scroll-animate-left">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">2010</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Foundation</h3>
+                            <p class="text-gray-600">Guardian Medical was founded with a vision to make quality healthcare accessible to everyone in our community.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 scroll-animate-right">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">2015</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Expansion</h3>
+                            <p class="text-gray-600">We expanded our services and opened multiple departments, including specialized care units and emergency services.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 scroll-animate-left">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">2020</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Innovation</h3>
+                            <p class="text-gray-600">We integrated advanced medical technologies and telemedicine services to better serve our patients.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 scroll-animate-right">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">2024</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Today</h3>
+                            <p class="text-gray-600">We continue to grow and innovate, serving thousands of patients with dedication and excellence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Meet Our Leadership Team</h2>
+                <p class="text-gray-600 text-lg">Experienced professionals dedicated to your health</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center scroll-animate-scale">
+                    <div class="w-32 h-32 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">DR</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dr. Robert Smith</h3>
+                    <p class="text-blue-600 mb-4">Chief Medical Officer</p>
+                    <p class="text-gray-600">20+ years of experience in healthcare management and patient care.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center scroll-animate-scale">
+                    <div class="w-32 h-32 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">DJ</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dr. Jennifer Davis</h3>
+                    <p class="text-blue-600 mb-4">Director of Operations</p>
+                    <p class="text-gray-600">Expert in healthcare operations and quality improvement initiatives.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center scroll-animate-scale">
+                    <div class="w-32 h-32 bg-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">MW</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dr. Michael Wilson</h3>
+                    <p class="text-blue-600 mb-4">Head of Clinical Services</p>
+                    <p class="text-gray-600">Leading our clinical teams with expertise and dedication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="scroll-animate-scale">
+                <h2 class="text-4xl font-bold mb-6">Join Us on Our Mission</h2>
+                <p class="text-xl mb-8 text-blue-100">Experience healthcare that puts you first</p>
+                <a href="contact.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition inline-block">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">Guardian Medical</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner in healthcare excellence.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition">General Medicine</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Pediatrics</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Cardiology</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Emergency Care</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@healthcarepro.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Health St, Medical City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Guardian Medical. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

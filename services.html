@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Guardian Medical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-left.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-right.animated {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .scroll-animate-scale.animated {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) skewX(-12deg);
+            }
+            100% {
+                transform: translateX(200%) skewX(-12deg);
+            }
+        }
+        
+        .animate-shimmer {
+            animation: shimmer 3s infinite;
+        }
+        
+        /* Service Card Animations */
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        .service-icon {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .service-card:hover .service-icon i {
+            animation: iconPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .service-list-item {
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+            opacity: 0.8;
+        }
+        
+        .service-card:hover .service-list-item {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .service-list-item i {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-list-item i {
+            transform: scale(1.2) rotate(360deg);
+        }
+        
+        /* Staggered animation delays for cards */
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+        .service-card:nth-child(7) { animation-delay: 0.7s; }
+        .service-card:nth-child(8) { animation-delay: 0.8s; }
+        .service-card:nth-child(9) { animation-delay: 0.9s; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Global decorative background -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-sky-50"></div>
+    <div class="pointer-events-none fixed inset-y-0 left-0 -z-10 w-1/2 bg-gradient-to-br from-blue-200/40 via-transparent to-transparent blur-3xl"></div>
+    <div class="pointer-events-none fixed inset-y-0 right-0 -z-10 w-1/2 bg-gradient-to-tl from-sky-200/40 via-transparent to-transparent blur-3xl"></div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="flex items-center hover:opacity-80 transition">
+                    <i class="fas fa-heartbeat text-blue-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">Guardian Medical</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">About</a>
+                    <a href="services.html" class="text-blue-600 font-semibold">Services</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 text-white relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800">
+            <!-- Animated gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/30 via-transparent to-indigo-500/30 animate-pulse"></div>
+            <!-- Decorative circles -->
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl"></div>
+            <!-- Medical pattern overlay -->
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+            <!-- Shimmer effect -->
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-shimmer"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center scroll-animate">
+                <div class="inline-block mb-6">
+                    <div class="flex items-center justify-center space-x-3 mb-4">
+                        <i class="fas fa-heartbeat text-4xl text-blue-200 animate-pulse"></i>
+                        <i class="fas fa-stethoscope text-4xl text-blue-200"></i>
+                        <i class="fas fa-user-md text-4xl text-blue-200 animate-pulse"></i>
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">Our Healthcare Services</h1>
+                <p class="text-xl md:text-2xl text-blue-100 font-medium drop-shadow-md">Comprehensive medical care for all your health needs</p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <div class="w-16 h-1 bg-blue-300 rounded-full"></div>
+                    <div class="w-16 h-1 bg-white rounded-full"></div>
+                    <div class="w-16 h-1 bg-blue-300 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <!-- Decorative background for services section -->
+        <div class="pointer-events-none absolute inset-0 -z-10">
+            <div class="absolute -top-32 -right-24 w-80 h-80 bg-gradient-to-br from-blue-400/30 via-sky-400/20 to-emerald-300/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-10 w-96 h-96 bg-gradient-to-tr from-sky-300/25 via-blue-500/20 to-indigo-400/10 rounded-full blur-3xl"></div>
+            <div class="absolute inset-0 opacity-40"
+                 style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.7) 1px, transparent 0);
+                        background-size: 24px 24px;">
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-stethoscope text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">General Medicine</h3>
+                    <p class="text-gray-600 mb-4 text-center">Comprehensive primary care services for patients of all ages, including preventive care, health screenings, and treatment of common illnesses.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Annual physical exams</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Chronic disease management</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Health counseling</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-baby text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Pediatrics</h3>
+                    <p class="text-gray-600 mb-4 text-center">Specialized medical care for infants, children, and adolescents, focusing on their unique health and developmental needs.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Well-child visits</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Vaccinations</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Developmental assessments</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Cardiology</h3>
+                    <p class="text-gray-600 mb-4 text-center">Advanced diagnosis and treatment of heart and cardiovascular conditions using state-of-the-art technology.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>EKG and stress tests</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Echocardiography</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Cardiac rehabilitation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Neurology</h3>
+                    <p class="text-gray-600 mb-4 text-center">Expert diagnosis and treatment of neurological disorders affecting the brain, spinal cord, and nervous system.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Epilepsy management</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Stroke care</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Headache treatment</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-x-ray text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Radiology</h3>
+                    <p class="text-gray-600 mb-4 text-center">Advanced imaging services for accurate diagnosis, including X-rays, CT scans, MRI, and ultrasound.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Digital X-ray</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>MRI and CT scans</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Ultrasound imaging</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-ambulance text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Emergency Care</h3>
+                    <p class="text-gray-600 mb-4 text-center">24/7 emergency medical services with rapid response times and comprehensive trauma care.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>24/7 availability</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Trauma care</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Critical care unit</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-dumbbell text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Physical Therapy</h3>
+                    <p class="text-gray-600 mb-4 text-center">Rehabilitation services to help patients recover from injuries and improve mobility.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Injury rehabilitation</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Pain management</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Sports medicine</li>
+                    </ul>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Ophthalmology</h3>
+                    <p class="text-gray-600 mb-4 text-center">Comprehensive eye care services including vision exams, treatment of eye diseases, and surgical procedures.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Eye exams</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Cataract surgery</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Glaucoma treatment</li>
+                    </ul>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card bg-gray-50 p-8 rounded-lg shadow-md scroll-animate-scale border border-gray-200">
+                    <div class="service-icon bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-tooth text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center transition-colors duration-300">Dental Care</h3>
+                    <p class="text-gray-600 mb-4 text-center">Complete dental services for maintaining oral health and beautiful smiles.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Routine cleanings</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Cosmetic dentistry</li>
+                        <li class="service-list-item"><i class="fas fa-check text-blue-600 mr-2"></i>Oral surgery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Features Section -->
+    <section class="py-20 bg-gray-100 relative overflow-hidden">
+        <!-- Decorative background image-style layer -->
+        <div class="pointer-events-none absolute inset-0 -z-10">
+            <!-- Soft gradient backdrop -->
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50"></div>
+            <!-- Blurred circles for depth -->
+            <div class="absolute -top-24 -left-10 w-72 h-72 bg-gradient-to-br from-blue-400/25 via-sky-400/15 to-transparent rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-32 right-0 w-80 h-80 bg-gradient-to-tl from-indigo-400/25 via-blue-500/15 to-transparent rounded-full blur-3xl"></div>
+            <!-- Subtle medical pattern (acts like a background image) -->
+            <div class="absolute inset-0 opacity-40"
+                 style="background-image:
+                        radial-gradient(circle at 1px 1px, rgba(59,130,246,0.5) 1px, transparent 0),
+                        radial-gradient(circle at 3px 3px, rgba(14,165,233,0.25) 1px, transparent 0);
+                        background-size: 32px 32px;">
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Choose Our Services</h2>
+                <p class="text-gray-600 text-lg">What sets us apart</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-left flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-microscope text-blue-600 mr-3"></i>
+                            Advanced Technology
+                        </h3>
+                        <p class="text-gray-600 mb-6">We utilize the latest medical equipment and technology to ensure accurate diagnoses and effective treatments.</p>
+                    </div>
+                    <a href="advanced-technology.html" class="mt-auto inline-flex items-center px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 hover:shadow-md transition">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-right flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-users text-blue-600 mr-3"></i>
+                            Expert Team
+                        </h3>
+                        <p class="text-gray-600 mb-6">Our multidisciplinary team of specialists works together to provide comprehensive, coordinated care.</p>
+                    </div>
+                    <a href="expert-team.html" class="mt-auto inline-flex items-center px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 hover:shadow-md transition">
+                        Meet our experts
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-left flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-calendar-check text-blue-600 mr-3"></i>
+                            Easy Scheduling
+                        </h3>
+                        <p class="text-gray-600 mb-6">Book appointments online or by phone with flexible scheduling options to fit your busy lifestyle.</p>
+                    </div>
+                    <a href="easy-scheduling.html" class="mt-auto inline-flex items-center px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 hover:shadow-md transition">
+                        Book appointment
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md scroll-animate-right flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-shield-alt text-blue-600 mr-3"></i>
+                            Quality Assurance
+                        </h3>
+                        <p class="text-gray-600 mb-6">We maintain the highest standards of care with rigorous quality control and patient safety protocols.</p>
+                    </div>
+                    <a href="quality-assurance.html" class="mt-auto inline-flex items-center px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 hover:shadow-md transition">
+                        View standards
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="scroll-animate-scale">
+                <h2 class="text-4xl font-bold mb-6">Ready to Schedule Your Appointment?</h2>
+                <p class="text-xl mb-8 text-blue-100">Contact us today to learn more about our services</p>
+                <a href="contact.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition inline-block">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">Guardian Medical</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner in healthcare excellence.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition">General Medicine</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Pediatrics</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Cardiology</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Emergency Care</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@healthcarepro.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Health St, Medical City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Guardian Medical. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
